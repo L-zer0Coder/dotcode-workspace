@@ -94,6 +94,41 @@ export async function openDesktopThread(id: string) {
   await run('powershell.exe',['-NoProfile','-NonInteractive','-Command',command],cliOptions)
 }
 
+const DOT_URI = 'https://chatgpt.com/dots'
+const DOT_ARGS = ['--app-uri-handler', '--single-argument', DOT_URI]
+
+async function locateChatGptDesktop(): Promise<string> {
+  const localAppData = process.env.LOCALAPPDATA
+  if (localAppData && isAbsolute(localAppData)) {
+    const alias = join(localAppData, 'Microsoft', 'WindowsApps', 'chatgpt-desktop.exe')
+    if (existsSync(alias)) return alias
+  }
+  const command = "(Get-AppxPackage -Name 'OpenAI.Codex' | Sort-Object Version -Descending | Select-Object -First 1 -ExpandProperty InstallLocation)"
+  try {
+    const pkg = (await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], cliOptions)).stdout.trim()
+    if (pkg && isAbsolute(pkg)) {
+      const exe = join(pkg, 'app', 'ChatGPT.exe')
+      if (existsSync(exe)) {
+        const resolved = realpathSync(exe)
+        const info = lstatSync(resolved)
+        if (info.isFile() && basename(resolved).toLowerCase() === 'chatgpt.exe') return resolved
+      }
+    }
+  } catch {}
+  throw new Error('未找到本机 ChatGPT 桌面版。请先在 Windows 安装并登录 ChatGPT 桌面客户端。')
+}
+
+export async function openDesktopDot() {
+  check(process.platform === 'win32', '仅支持在 Windows 本机唤起 ChatGPT 桌面版。')
+  const executable = await locateChatGptDesktop()
+  const child = spawn(executable, DOT_ARGS, { cwd: root, detached: true, stdio: 'ignore', windowsHide: false })
+  await new Promise<void>((resolve, reject) => {
+    child.once('spawn', () => resolve())
+    child.once('error', () => reject(new Error('未能唤起本机 ChatGPT 桌面版。')))
+  })
+  child.unref()
+}
+
 async function withClient<T>(read:(client:HistoryProbe)=>Promise<T>) {
   const {executable,version}=await discover()
   await prepareSchema(executable,version)

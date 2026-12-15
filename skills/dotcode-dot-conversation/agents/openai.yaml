@@ -1,0 +1,4 @@
+interface:
+  display_name: "DotCode 本地交接对话"
+  short_description: "读取指定 DotCode 对话的待处理消息，用当前 Dot 对话直接完成后写回本机"
+  default_prompt: "请使用 $dotcode-dot-conversation 处理指定 DotCode 对话的待处理消息，不要启动 Work 或 Codex。"

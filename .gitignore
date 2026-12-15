@@ -2,6 +2,8 @@
 /.dotcode-input/
 /*Master_Prompt.md
 /.dotcode/
+/.codex/
+/.npmrc
 /artifacts/
 **/conversation/
 **/conversations/
@@ -10,8 +12,9 @@
 *.patch
 *.diff
 
-# Dependencies and local settings
+# Dependencies, build outputs and local settings
 node_modules/
+/web/dist/
 coverage/
 .env
 .env.*
