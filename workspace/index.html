@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotCode · 本地工作台</title><link rel="stylesheet" href="/style.css"><script type="module" src="/board.js"></script><script type="module" src="/task-create.js"></script></head>
+<body>
+<a class="skip" href="#task">跳到任务详情</a>
+<header><a href="/" class="wordmark" aria-label="DotCode"><span aria-hidden="true">◈</span> DotCode</a><a class="local" href="/">返回 Codex 对话</a></header>
+<div class="frame">
+  <aside aria-label="任务列表"><p class="eyebrow">WORKSPACE</p><div class="sidehead"><h2>任务</h2><button id="refresh" class="quiet" type="button">刷新</button></div>
+    <nav id="tasks" aria-label="已保存任务"><p class="empty">正在读取本机任务…</p></nav>
+      <details class="quick-task">
+      <summary>＋ 新建本地任务</summary>
+      <form id="task-create" autocomplete="off">
+        <label for="new-id">任务 ID</label><input id="new-id" required pattern="[a-z][a-z0-9-]{0,39}" maxlength="40" placeholder="例如 design-review">
+        <label for="new-repo">新任务的 Git 路径</label><input id="new-repo" required maxlength="1024" placeholder="C:\Projects\Demo">
+        <label for="new-goal">目标</label><input id="new-goal" required maxlength="240">
+        <label for="new-next">下一步</label><input id="new-next" required maxlength="240">
+        <button class="primary" type="submit">保存任务</button>
+        <p id="new-task-status" role="status"></p>
+      </form>
+    </details>
+  </aside>
+  <main id="task" tabindex="-1"><div class="detail">
+    <p class="eyebrow" id="marker">DOT / CHECKPOINT</p>
+    <h1 id="title">本地工作台</h1>
+    <p class="subtitle" id="goal">从左侧选择一个任务。</p>
+    <div id="body" hidden>
+      <dl><div><dt>仓库</dt><dd id="repository"></dd></div><div><dt>分支</dt><dd id="branch"></dd></div>
+        <div><dt>提交</dt><dd id="head"></dd></div><div><dt>更新</dt><dd id="time"></dd></div></dl>
+      <div class="next"><p class="eyebrow">NEXT ACTION</p><h2>下一步</h2><p id="next"></p></div>
+      <button id="resume" class="primary" type="button">复制续做指令</button>
+      <p class="hint">把指令发到现有 Dot 对话。这里只切换任务，不运行 Codex 或 Work。</p>
+      <textarea id="copy-fallback" aria-label="续做指令" rows="3" readonly hidden></textarea>
+    </div>
+    <p id="status" role="status"></p>
+
+  </div></main>
+</div></body></html>

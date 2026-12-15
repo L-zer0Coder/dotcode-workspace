@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotCode · Codex 对话</title>
+<link rel="stylesheet" href="/home.css"><script type="module" src="/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到对话列表</a>
+<header class="top"><a href="/" class="brand"><b aria-hidden="true">DC</b>DotCode</a><nav class="links" aria-label="Dot 工具"><a class="tools" href="/dot">Dot 本地交接</a><a class="tools" href="/tasks">任务管理</a></nav></header>
+<div class="layout">
+<aside class="sidebar" aria-label="项目栏">
+  <div class="side-head"><h2>项目</h2><span id="project-count" class="count" hidden></span></div>
+  <nav id="projects" aria-label="Codex 项目"><p class="muted side-empty">正在读取项目…</p></nav>
+</aside>
+<main id="main">
+  <div class="page-heading">
+    <div><div class="source"><span aria-hidden="true"></span>本机 Codex</div><h1 id="heading">最近对话</h1><p id="subheading">点击对话，直接在 Codex 中打开原会话。</p></div>
+    <button id="reload" class="quiet" type="button">刷新</button>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="搜索已加载的对话" aria-label="搜索已加载的对话"></label>
+      <p class="muted" id="result-count"></p>
+    </div>
+    <p id="status" class="status" role="status">正在读取当前账号的本机对话…</p>
+    <p id="launch-status" class="status launch" role="status" hidden></p><ul id="threads" class="threads" aria-label="Codex 对话"></ul>
+    <div id="pagination" class="pagination" hidden><button class="quiet" type="button" id="more">加载更早的对话</button></div>
+  </div>
+  <p class="footnote">仅在本机显示会话标题，不复制正文，不自动运行模型。</p>
+</main>
+</div>
+</body>
+</html>

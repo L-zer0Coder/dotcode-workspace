@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotCode · 本地交接</title><link rel="stylesheet" href="/home.css"><script type="module" src="/inbox.js"></script></head>
+<body><header class="top"><a class="brand" href="/"><b aria-hidden="true">DC</b>DotCode</a><a class="tools" href="/">返回项目</a></header>
+<main>
+<div class="page-heading"><div><div class="source"><span aria-hidden="true"></span>使用已登录的 ChatGPT Dot</div>
+<h1>本地交接</h1><p>保存请求后，把交接指令发给现有 Dot。回复会显示在这里，不需要在 DotCode 登录。</p></div></div>
+<section class="card inbox"><form id="draft">
+<label for="body">给 Dot 的消息</label><textarea id="body" rows="4" maxlength="2000" required placeholder="例如：从选中的 Codex 原会话继续，先核对未完成事项。"></textarea>
+<small id="source" hidden>已选择一个本机 Codex 会话。</small><button type="submit" class="quiet">保存请求</button>
+</form><p id="message" class="status" role="status" hidden></p>
+<div id="dispatch" hidden><label for="instruction">在已登录的 ChatGPT Dot 发送这条指令</label><textarea id="instruction" rows="2" readonly></textarea><button type="button" class="quiet" id="copy">复制交接指令</button></div></section>
+<div class="page-heading inbox-heading"><h2>本地请求和回复</h2><button type="button" class="quiet" id="refresh">刷新</button></div>
+<p id="entries-status" class="muted" role="status"></p><section class="inbox-entries" id="entries" aria-label="本地请求和回复"></section>
+<p class="footnote">这是本地留言箱。保存不等于发送，不会自动创建或运行 Codex、Work 或 Dot 子线程。</p>
+</main></body></html>

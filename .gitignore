@@ -1,0 +1,23 @@
+# Phase 0 private inputs and all local observations
+/.dotcode-input/
+/*Master_Prompt.md
+/.dotcode/
+/artifacts/
+**/conversation/
+**/conversations/
+*.jsonl
+*.log
+*.patch
+*.diff
+
+# Dependencies and local settings
+node_modules/
+coverage/
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
